@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy couple store | បញ្ចូល Robux កម្ពុជា</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Khmer & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['"Noto Sans Khmer"', '"Poppins"', 'sans-serif'],
+            sans: ['"Noto Sans Khmer"', '"Poppins"', 'sans-serif'],
+          },
+          colors: {
+            themePink: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+            },
+            themeGreen: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            themeRed: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans Khmer', 'Poppins', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+    /* Theme CSS variables for Pink (default), Green, and Red */
+    :root {
+      --accent-primary: #db2777;
+      --accent-primary-hover: #be185d;
+      --accent-soft: #fce7f3;
+      --accent-soft-2: #fdf2f8;
+      --accent-border: #fbcfe8;
+      --hero-from: #f472b6;
+      --hero-via: #ec4899;
+      --hero-to: #db2777;
+      --page-bg: #fff5f9;
+    }
+    body[data-theme="pink"] {
+      --accent-primary: #db2777;
+      --accent-primary-hover: #be185d;
+      --accent-soft: #fce7f3;
+      --accent-soft-2: #fdf2f8;
+      --accent-border: #fbcfe8;
+      --hero-from: #f472b6;
+      --hero-via: #ec4899;
+      --hero-to: #db2777;
+      --page-bg: #fff5f9;
+    }
+    body[data-theme="green"] {
+      --accent-primary: #059669;
+      --accent-primary-hover: #047857;
+      --accent-soft: #d1fae5;
+      --accent-soft-2: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --hero-from: #34d399;
+      --hero-via: #10b981;
+      --hero-to: #059669;
+      --page-bg: #f3fdf8;
+    }
+    body[data-theme="red"] {
+      --accent-primary: #dc2626;
+      --accent-primary-hover: #b91c1c;
+      --accent-soft: #fee2e2;
+      --accent-soft-2: #fef2f2;
+      --accent-border: #fecaca;
+      --hero-from: #f87171;
+      --hero-via: #ef4444;
+      --hero-to: #dc2626;
+      --page-bg: #fff6f6;
+    }
+
+    body {
+      background-color: var(--page-bg);
+    }
+
+    .accent-text {
+      color: var(--accent-primary);
+    }
+    .accent-bg {
+      background-color: var(--accent-primary);
+    }
+    .accent-bg:hover {
+      background-color: var(--accent-primary-hover);
+    }
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+    }
+    .accent-soft-2-bg {
+      background-color: var(--accent-soft-2);
+    }
+    .accent-border {
+      border-color: var(--accent-border);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 52%, var(--hero-to) 100%);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="pink" class="min-h-screen text-gray-900 flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b accent-border shadow-sm no-print">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Left: Menu Button + Cute Couple Logo + Store Name & Subtitle -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button
+          id="menuBtn"
+          type="button"
+          aria-label="ម៉ឺនុយ"
+          class="p-2 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 active:scale-95 transition shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="#top" class="flex items-center gap-2 min-w-0">
+          <!-- Cute Illustrated Couple SVG Logo in Rounded Frame -->
+          <div class="w-11 h-11 rounded-2xl accent-soft-2-bg border-2 accent-border flex items-center justify-center shrink-0 shadow-sm">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-label="Happy couple store logo">
+              <!-- Floating Heart -->
+              <path d="M32 14 C29.8 10, 24 10, 24 15.2 C24 19.5, 32 24.5, 32 24.5 C32 24.5, 40 19.5, 40 15.2 C40 10, 34.2 10, 32 14 Z" fill="#ef4444" />
+              <!-- Left Partner (Pink) -->
+              <circle cx="22" cy="34" r="7.5" fill="#fbcfe8" stroke="#ec4899" stroke-width="2" />
+              <circle cx="19.6" cy="33.5" r="1.25" fill="#1f2937" />
+              <circle cx="24.4" cy="33.5" r="1.25" fill="#1f2937" />
+              <path d="M20.5 36.3 Q22 37.8 23.5 36.3" stroke="#db2777" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              <path d="M13.5 52 C13.5 44.5, 18 42.5, 22 42.5 C26 42.5, 30 44.5, 30 52 Z" fill="#ec4899" />
+              <!-- Right Partner (Green) -->
+              <circle cx="42" cy="34" r="7.5" fill="#d1fae5" stroke="#10b981" stroke-width="2" />
+              <circle cx="39.6" cy="33.5" r="1.25" fill="#1f2937" />
+              <circle cx="44.4" cy="33.5" r="1.25" fill="#1f2937" />
+              <path d="M40.5 36.3 Q42 37.8 43.5 36.3" stroke="#059669" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              <path d="M34 52 C34 44.5, 38 42.5, 42 42.5 C46 42.5, 50.5 44.5, 50.5 52 Z" fill="#10b981" />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm sm:text-base text-gray-900 truncate leading-tight">
+              Happy couple store
+            </div>
+            <div class="text-[11px] sm:text-xs font-medium text-gray-600 truncate">
+              បញ្ចូល Robux ងាយស្រួល &amp; រហ័ស
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center/Right: 3 Switchable Theme Pills (Pink, Green, Red) + Telegram Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-full border border-gray-200" role="group" aria-label="ជ្រើសរើសពណ៌">
+          <button
+            type="button"
+            data-theme-btn="pink"
+            class="theme-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-themePink-500 text-white shadow-sm transition cursor-pointer"
+          >
+            ផ្កាឈូក
+          </button>
+          <button
+            type="button"
+            data-theme-btn="green"
+            class="theme-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold text-gray-700 hover:bg-themeGreen-100 transition cursor-pointer"
+          >
+            បៃតង
+          </button>
+          <button
+            type="button"
+            data-theme-btn="red"
+            class="theme-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold text-gray-700 hover:bg-themeRed-100 transition cursor-pointer"
+          >
+            ក្រហម
+          </button>
+        </div>
+
+        <a
+          href="https://t.me/happycouple_kh"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram @happycouple_kh"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full accent-bg text-white flex items-center justify-center shadow-sm active:scale-95 transition shrink-0"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21.944 4.668a1.5 1.5 0 0 0-1.61-.242L3.168 11.15a1.5 1.5 0 0 0 .108 2.84l4.18 1.37 2.025 5.468a1.5 1.5 0 0 0 2.576.422l2.37-2.662 4.356 3.192a1.5 1.5 0 0 0 2.368-.93l2.94-14.37a1.5 1.5 0 0 0-.147-1.275zM9.41 14.32l8.67-6.98-6.64 8.29-.44 3.45-1.59-4.76z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Collapsible Navigation Drawer -->
+    <nav id="navDrawer" class="hidden bg-white border-t accent-border px-4 py-3 space-y-1.5 max-w-4xl mx-auto">
+      <a href="#roblox-account-card" class="block px-3.5 py-2 rounded-xl text-sm font-semibold text-gray-800 hover:bg-gray-100">
+        🎮 ឈ្មោះគណនី Roblox &amp; បង់ប្រាក់
+      </a>
+      <a href="#packages-section" class="block px-3.5 py-2 rounded-xl text-sm font-semibold text-gray-800 hover:bg-gray-100">
+        💎 កញ្ចប់ Robux ពេញនិយម (16 កញ្ចប់)
+      </a>
+      <a href="#instructions-section" class="block px-3.5 py-2 rounded-xl text-sm font-semibold text-gray-800 hover:bg-gray-100">
+        📘 ការណែនាំអំពីការទិញ Robux &amp; ចំណាំ
+      </a>
+      <a href="#gamepass-table-section" class="block px-3.5 py-2 rounded-xl text-sm font-semibold text-gray-800 hover:bg-gray-100">
+        📊 តារាងតម្លៃ Gamepass
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="top" class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 pt-4 pb-28 space-y-5">
+
+    <!-- HERO BANNER CARD -->
+    <section class="hero-gradient rounded-3xl p-5 sm:p-7 text-white shadow-lg space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-bold tracking-wide">
+        <span>💕</span>
+        <span>HAPPY COUPLE STORE</span>
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          បញ្ចូល Robux ងាយស្រួល &amp; រហ័ស
+        </h1>
+        <p class="text-xs sm:text-base text-white/95 leading-relaxed max-w-2xl">
+          ជ្រើសរើសកញ្ចប់ Robux ទាំង 16 ជម្រើស និងបំពេញ <strong>ឈ្មោះគណនី Roblox</strong> មុនពេលចុច <strong>Pay / បង់ប្រាក់</strong> ដើម្បីចេញវិក្កយបត្រផ្ញើទៅ Telegram
+          <a href="https://t.me/happycouple_kh" target="_blank" rel="noopener noreferrer" class="underline font-bold">@happycouple_kh</a>។
+        </p>
+      </div>
+
+      <!-- Rate & Package Badges -->
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="rounded-2xl bg-white/18 backdrop-blur-sm border border-white/25 px-4 py-2.5">
+          <div class="text-[11px] sm:text-xs text-white/85 font-medium">អត្រាប្តូរប្រាក់ប៉ាន់ស្មាន</div>
+          <div class="text-base sm:text-xl font-extrabold">$1 ≈ 4,100៛</div>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 rounded-2xl bg-white text-gray-900 px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow-sm">
+          <span class="accent-text">✓</span>
+          <span>16 កញ្ចប់ Robux</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANDATORY ROBLOX ACCOUNT INPUT CARD -->
+    <section id="roblox-account-card" class="rounded-3xl bg-white border accent-border p-4 sm:p-6 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-1">
+        <label for="robloxAccountInput" class="text-sm sm:text-base font-extrabold text-gray-900 flex items-center gap-1.5">
+          <span>🎮</span>
+          <span>ឈ្មោះគណនី Roblox (Roblox Account Name)</span>
+          <span class="text-themeRed-600">*</span>
+        </label>
+        <span class="text-xs font-bold text-themeRed-600">
+          ចាំបាច់មុនពេលចេញវិក្កយបត្រ
+        </span>
+      </div>
+
+      <input
+        id="robloxAccountInput"
+        type="text"
+        autocomplete="off"
+        placeholder="បញ្ចូលឈ្មោះគណនី Roblox (ឧទាហរណ៍៖ HappyPlayer_K)"
+        class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-300 text-sm sm:text-base font-medium text-gray-900 transition"
+      />
+
+      <!-- Validation Warning Message Box -->
+      <div id="accountValidationMsg" class="hidden rounded-2xl bg-themeRed-50 border border-themeRed-300 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-themeRed-700 flex items-center gap-2">
+        <span>⚠️</span>
+        <span>សូមបំពេញឈ្មោះគណនី Roblox ជាមុនសិន ទើបអាចចេញវិក្កយបត្របាន!</span>
+      </div>
+
+      <div>
+        <label for="optionalNoteInput" class="sr-only">កំណត់ចំណាំបន្ថែម</label>
+        <input
+          id="optionalNoteInput"
+          type="text"
+          autocomplete="off"
+          placeholder="កំណត់ចំណាំបន្ថែម (ស្រេចចិត្ត ឧទាហរណ៍៖ ABA / Wing)"
+          class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-200 text-xs sm:text-sm font-medium text-gray-800 transition"
+        />
+      </div>
+    </section>
+
+    <!-- 16 ROBUX PACKAGES SECTION -->
+    <section id="packages-section" class="space-y-3.5">
+      <div class="flex items-center justify-between gap-2 px-0.5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full accent-soft-bg accent-text text-xs sm:text-sm font-extrabold">
+          <span>💎</span>
+          <span>កញ្ចប់ Robux ពេញនិយម</span>
+        </div>
+        <span class="text-xs sm:text-sm font-semibold text-gray-600">
+          ជ្រើសរើសកញ្ចប់ (16 កញ្ចប់)
+        </span>
+      </div>
+
+      <!-- 2 cols on mobile, 3 on tablet, 4 on desktop -->
+      <div id="packagesContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- PAY / បង់ប្រាក់ ACTION BAR & RECEIPT FLOW -->
+    <section id="pay-action-section" class="rounded-3xl bg-white border-2 accent-border p-4 sm:p-6 shadow-md space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-semibold text-gray-500">កញ្ចប់ដែលបានជ្រើសរើស៖</div>
+          <div class="flex flex-wrap items-baseline gap-2 mt-0.5">
+            <span id="selectedRobuxLabel" class="text-lg sm:text-2xl font-extrabold text-gray-900">100 Robux</span>
+            <span id="selectedUsdLabel" class="text-base sm:text-xl font-extrabold accent-text">$1.20</span>
+            <span id="selectedKhrLabel" class="text-xs sm:text-sm font-semibold text-gray-500">(≈ 4,920៛)</span>
+          </div>
+        </div>
+
+        <button
+          id="payButton"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-2xl accent-bg text-white font-extrabold text-sm sm:text-base shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Pay / បង់ប្រាក់</span>
+          <span id="payBtnAmount" class="bg-white/20 px-2.5 py-0.5 rounded-xl text-xs sm:text-sm">$1.20</span>
+        </button>
+      </div>
+
+      <!-- DIGITAL RECEIPT CARD (Shown only after clicking Pay / បង់ប្រាក់ with non-empty Roblox Account Name) -->
+      <div id="receiptCard" class="hidden rounded-3xl accent-soft-2-bg border-2 accent-border p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b accent-border">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-themeGreen-100 text-themeGreen-700 mb-1">
+              ✓ វិក្កយបត្របញ្ជាទិញ
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-gray-900">
+              Happy couple store
+            </h3>
+          </div>
+          <div class="text-xs text-gray-600 sm:text-right">
+            <div>លេខវិក្កយបត្រ៖ <strong id="receiptCode" class="text-gray-900 font-mono">-</strong></div>
+            <div>កាលបរិច្ឆេទ៖ <span id="receiptTime" class="font-medium text-gray-800">-</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white rounded-2xl p-4 border border-gray-100 text-xs sm:text-sm">
+          <div>
+            <span class="text-gray-500 block">ឈ្មោះគណនី Roblox</span>
+            <strong id="receiptAccount" class="text-sm sm:text-base font-extrabold accent-text">-</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block">កញ្ចប់ Robux</span>
+            <strong id="receiptPackage" class="text-sm sm:text-base font-extrabold text-gray-900">-</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block">តម្លៃ (USD &amp; ប៉ាន់ស្មាន ៛)</span>
+            <strong id="receiptPrice" class="text-sm sm:text-base font-extrabold text-themeGreen-700">-</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block">ទំនាក់ទំនងទូទាត់ Telegram</span>
+            <a href="https://t.me/happycouple_kh" target="_blank" rel="noopener noreferrer" class="font-extrabold accent-text underline">
+              @happycouple_kh
+            </a>
+          </div>
+          <div id="receiptNoteRow" class="hidden sm:col-span-2 pt-2 border-t border-gray-100">
+            <span class="text-gray-500 block">កំណត់ចំណាំបន្ថែម</span>
+            <strong id="receiptNote" class="text-gray-800">-</strong>
+          </div>
+        </div>
+
+        <!-- Short Receipt Preview -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-gray-700">វិក្កយបត្រខ្លីសម្រាប់ផ្ញើទៅ Telegram៖</span>
+            <span id="copiedBadge" class="hidden text-xs font-bold text-themeGreen-700 bg-themeGreen-100 px-2.5 py-0.5 rounded-full">
+              បានចម្លងរួចរាល់ ✓
+            </span>
+          </div>
+          <textarea
+            id="shortReceiptText"
+            rows="5"
+            readonly
+            class="w-full rounded-2xl bg-white border accent-border p-3 text-xs sm:text-sm font-mono text-gray-800 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Receipt Actions: Send Direct to Telegram + Copy + Print -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a
+            id="telegramDirectLink"
+            href="https://t.me/happycouple_kh"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3 px-4 rounded-2xl accent-bg text-white font-extrabold text-xs sm:text-sm text-center shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <span>✈️ ផ្ញើវិក្កយបត្រទៅ Telegram (@happycouple_kh)</span>
+          </a>
+
+          <button
+            id="copyShortReceiptBtn"
+            type="button"
+            class="py-3 px-4 rounded-2xl bg-themeGreen-600 hover:bg-themeGreen-700 text-white font-bold text-xs sm:text-sm active:scale-[0.99] transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>📋 ចម្លងវិក្កយបត្រខ្លី</span>
+          </button>
+
+          <button
+            id="printReceiptBtn"
+            type="button"
+            class="py-3 px-4 rounded-2xl bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🖨️ ព្រីន</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS & WARNING SECTION (EXACT KHMER TEXT) -->
+    <section id="instructions-section" class="space-y-4">
+      <!-- ការណែនាំអំពីការទិញ Robux -->
+      <div class="rounded-3xl bg-white border accent-border p-5 sm:p-6 shadow-sm space-y-3">
+        <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">
+          ការណែនាំអំពីការទិញ Robux៖
+        </h2>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-base text-gray-800 leading-relaxed font-medium">
+          <li>Robux នឹងត្រូវបានផ្ញើជូនតាមរយៈតំណភ្ជាប់ Gamepass ឬ Private Server។</li>
+          <li>ប្រសិនបើអ្នកមិនទាន់មាន Gamepass ឬ Private Server ទេ សូមបង្កើតវាជាមុនសិន។ អ្នកអាចអនុវត្តតាមការណែនាំ "Robux ក្នុងរយៈពេល 5 ថ្ងៃ" ដែលយើងបានផ្តល់ជូន។</li>
+          <li>បន្ទាប់ពីបង្កើត Gamepass ឬ Private Server បានជោគជ័យហើយ សូមកំណត់តម្លៃ Gamepass នោះឱ្យស្របតាមចំនួន Robux ដែលអ្នកចង់ទិញ។ ឧទាហរណ៍៖ ប្រសិនបើអ្នកចង់ទិញ Robux ចំនួន 100 សូមកំណត់តម្លៃ Gamepass នោះឱ្យស្មើនឹង 143 Robux។</li>
+          <li>បន្ទាប់ពីបញ្ចប់ការរៀបចំ Gamepass ឬ Private Server រួចរាល់ហើយ អ្នកអាចបន្តធ្វើការបញ្ជាទិញបាន។</li>
+          <li>យើងនឹងធ្វើការទិញ Gamepass ឬ Private Server របស់អ្នក ហើយ Robux នឹងត្រូវបានបញ្ចូលទៅក្នុងគណនីរបស់អ្នកដោយស្វ័យប្រវត្តិ ក្នុងរយៈពេលយ៉ាងយូរ 5 ថ្ងៃ។</li>
+        </ol>
+      </div>
+
+      <!-- ចំណាំ -->
+      <div class="rounded-3xl bg-themeRed-50 border-2 border-themeRed-200 p-5 sm:p-6 shadow-sm space-y-2">
+        <h2 class="text-lg sm:text-xl font-extrabold text-themeRed-700">
+          ចំណាំ៖
+        </h2>
+        <p class="text-xs sm:text-base text-themeRed-900 font-semibold leading-relaxed">
+          ការធ្វើប្រតិបត្តិការតាមរយៈ Gamepass ឬ Private Server អាចប្រឈមនឹងហានិភ័យនៃការត្រូវបានហាមឃាត់គណនី (Banned) ជាពិសេសប្រសិនបើមានការទិញក្នុងចំនួនច្រើន។ អ្នកទិញម្នាក់ៗត្រូវតែយល់ដឹង និងទទួលយកហានិភ័យនេះ។
+        </p>
+      </div>
+    </section>
+
+    <!-- GAMEPASS PRICE TABLE SECTION (100 TO 1000 ROBUX) -->
+    <section id="gamepass-table-section" class="rounded-3xl bg-white border accent-border p-5 sm:p-6 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">
+        តារាងតម្លៃ Gamepass៖
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-base">
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl accent-soft-2-bg border accent-border font-semibold">
+          <span>100 Robux៖</span>
+          <span class="font-extrabold accent-text">តម្លៃ Gamepass 143</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-themeGreen-50 border border-themeGreen-200 font-semibold">
+          <span>200 Robux៖</span>
+          <span class="font-extrabold text-themeGreen-700">តម្លៃ Gamepass 286</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl accent-soft-2-bg border accent-border font-semibold">
+          <span>300 Robux៖</span>
+          <span class="font-extrabold accent-text">តម្លៃ Gamepass 429</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-themeGreen-50 border border-themeGreen-200 font-semibold">
+          <span>400 Robux៖</span>
+          <span class="font-extrabold text-themeGreen-700">តម្លៃ Gamepass 572</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl accent-soft-2-bg border accent-border font-semibold">
+          <span>500 Robux៖</span>
+          <span class="font-extrabold accent-text">តម្លៃ Gamepass 715</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-themeGreen-50 border border-themeGreen-200 font-semibold">
+          <span>600 Robux៖</span>
+          <span class="font-extrabold text-themeGreen-700">តម្លៃ Gamepass 858</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl accent-soft-2-bg border accent-border font-semibold">
+          <span>700 Robux៖</span>
+          <span class="font-extrabold accent-text">តម្លៃ Gamepass 1000</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-themeGreen-50 border border-themeGreen-200 font-semibold">
+          <span>800 Robux៖</span>
+          <span class="font-extrabold text-themeGreen-700">តម្លៃ Gamepass 1143</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl accent-soft-2-bg border accent-border font-semibold">
+          <span>900 Robux៖</span>
+          <span class="font-extrabold accent-text">តម្លៃ Gamepass 1286</span>
+        </div>
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-themeGreen-50 border border-themeGreen-200 font-semibold">
+          <span>1000 Robux៖</span>
+          <span class="font-extrabold text-themeGreen-700">តម្លៃ Gamepass 1429</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="rounded-3xl bg-white border accent-border p-4 text-center space-y-1 no-print">
+      <div class="font-extrabold text-sm sm:text-base accent-text">Happy couple store</div>
+      <div class="text-xs text-gray-600">
+        Telegram ទូទាត់៖ <a href="https://t.me/happycouple_kh" target="_blank" rel="noopener noreferrer" class="font-bold underline">https://t.me/happycouple_kh</a>
+      </div>
+      <div class="text-[11px] text-gray-400">© <span id="yearSpan">2026</span> Happy couple store</div>
+    </footer>
+  </main>
+
+  <!-- FLOATING TELEGRAM BUTTON -->
+  <a
+    href="https://t.me/happycouple_kh"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat Telegram @happycouple_kh"
+    class="fixed bottom-4 right-4 z-40 no-print px-4 py-3 rounded-full accent-bg text-white font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M21.944 4.668a1.5 1.5 0 0 0-1.61-.242L3.168 11.15a1.5 1.5 0 0 0 .108 2.84l4.18 1.37 2.025 5.468a1.5 1.5 0 0 0 2.576.422l2.37-2.662 4.356 3.192a1.5 1.5 0 0 0 2.368-.93l2.94-14.37a1.5 1.5 0 0 0-.147-1.275zM9.41 14.32l8.67-6.98-6.64 8.29-.44 3.45-1.59-4.76z" />
+    </svg>
+    <span>@happycouple_kh</span>
+  </a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const KHR_RATE = 4100;
+
+      // Exact 16 Robux packages
+      const PACKAGES = [
+        { code: '#01', robux: 100, price: 1.20, tag: 'ចាប់ផ្តើម', tagClass: 'bg-pink-100 text-pink-700' },
+        { code: '#02', robux: 200, price: 2.10, tag: 'ពេញនិយម', tagClass: 'bg-emerald-100 text-emerald-700' },
+        { code: '#03', robux: 300, price: 2.90, tag: 'Gamepass', tagClass: 'bg-red-100 text-red-700' },
+        { code: '#04', robux: 400, price: 3.80, tag: 'Gamepass', tagClass: 'bg-pink-100 text-pink-700' },
+        { code: '#05', robux: 500, price: 4.60, tag: 'ក្តៅៗ', tagClass: 'bg-red-100 text-red-700' },
+        { code: '#06', robux: 1000, price: 8.80, tag: 'សន្សំសំចៃ', tagClass: 'bg-emerald-100 text-emerald-700' },
+        { code: '#07', robux: 1500, price: 12.50, tag: 'Popular', tagClass: 'bg-pink-100 text-pink-700' },
+        { code: '#08', robux: 2000, price: 17.00, tag: 'ពេញនិយម', tagClass: 'bg-emerald-100 text-emerald-700' },
+        { code: '#09', robux: 3000, price: 25.00, tag: 'Value', tagClass: 'bg-red-100 text-red-700' },
+        { code: '#10', robux: 4000, price: 33.00, tag: 'Top-Up', tagClass: 'bg-pink-100 text-pink-700' },
+        { code: '#11', robux: 5000, price: 41.50, tag: 'VIP', tagClass: 'bg-emerald-100 text-emerald-700' },
+        { code: '#12', robux: 6000, price: 49.00, tag: 'VIP', tagClass: 'bg-red-100 text-red-700' },
+        { code: '#13', robux: 7000, price: 58.00, tag: 'Pro', tagClass: 'bg-pink-100 text-pink-700' },
+        { code: '#14', robux: 8000, price: 63.80, tag: 'Pro', tagClass: 'bg-emerald-100 text-emerald-700' },
+        { code: '#15', robux: 9000, price: 74.00, tag: 'Mega', tagClass: 'bg-red-100 text-red-700' },
+        { code: '#16', robux: 10000, price: 85.00, tag: 'Mega Pack', tagClass: 'bg-emerald-100 text-emerald-700' },
+      ];
+
+      let activePackage = PACKAGES[0];
+
+      // Elements
+      const packagesContainer = document.getElementById('packagesContainer');
+      const robloxAccountInput = document.getElementById('robloxAccountInput');
+      const optionalNoteInput = document.getElementById('optionalNoteInput');
+      const accountValidationMsg = document.getElementById('accountValidationMsg');
+      const selectedRobuxLabel = document.getElementById('selectedRobuxLabel');
+      const selectedUsdLabel = document.getElementById('selectedUsdLabel');
+      const selectedKhrLabel = document.getElementById('selectedKhrLabel');
+      const payBtnAmount = document.getElementById('payBtnAmount');
+      const payButton = document.getElementById('payButton');
+      const receiptCard = document.getElementById('receiptCard');
+      const receiptCode = document.getElementById('receiptCode');
+      const receiptTime = document.getElementById('receiptTime');
+      const receiptAccount = document.getElementById('receiptAccount');
+      const receiptPackage = document.getElementById('receiptPackage');
+      const receiptPrice = document.getElementById('receiptPrice');
+      const receiptNoteRow = document.getElementById('receiptNoteRow');
+      const receiptNote = document.getElementById('receiptNote');
+      const shortReceiptText = document.getElementById('shortReceiptText');
+      const telegramDirectLink = document.getElementById('telegramDirectLink');
+      const copyShortReceiptBtn = document.getElementById('copyShortReceiptBtn');
+      const copiedBadge = document.getElementById('copiedBadge');
+      const printReceiptBtn = document.getElementById('printReceiptBtn');
+      const menuBtn = document.getElementById('menuBtn');
+      const navDrawer = document.getElementById('navDrawer');
+      const yearSpan = document.getElementById('yearSpan');
+
+      if (yearSpan) {
+        yearSpan.textContent = String(new Date().getFullYear());
+      }
+
+      function formatUsd(val) {
+        return '$' + val.toFixed(2);
+      }
+
+      function estimateKhr(usd) {
+        return Math.round(usd * KHR_RATE).toLocaleString() + '៛';
+      }
+
+      // Theme switching: pink, green, red
+      const themeButtons = document.querySelectorAll('[data-theme-btn]');
+      function applyTheme(themeName) {
+        document.body.setAttribute('data-theme', themeName);
+        themeButtons.forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-theme-btn') === themeName;
+          btn.className = 'theme-pill px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition cursor-pointer ';
+          if (isCurrent) {
+            if (themeName === 'pink') btn.className += 'bg-themePink-500 text-white shadow-sm';
+            else if (themeName === 'green') btn.className += 'bg-themeGreen-600 text-white shadow-sm';
+            else btn.className += 'bg-themeRed-600 text-white shadow-sm';
+          } else {
+            btn.className += 'text-gray-700 hover:bg-gray-200';
+          }
+        });
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-theme-btn'));
+        });
+      });
+
+      // Render 16 package cards
+      function renderPackageCards() {
+        packagesContainer.innerHTML = '';
+
+        PACKAGES.forEach((pkg) => {
+          const selected = activePackage.code === pkg.code;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = [
+            'w-full text-left rounded-3xl p-3.5 sm:p-4 transition-all cursor-pointer flex flex-col justify-between gap-3 border-2',
+            selected
+              ? 'bg-white border-pink-500 ring-2 ring-pink-200 shadow-md -translate-y-0.5'
+              : 'bg-white border-gray-100 hover:border-pink-300 shadow-sm',
+          ].join(' ');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-gray-400">${pkg.code}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${pkg.tagClass}">${pkg.tag}</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-2xl accent-bg text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5.2 3.5L20.5 7.6L16.4 20.5L1.1 16.4L5.2 3.5ZM10.1 10.2L9.3 13.1L12.2 13.9L13 11L10.1 10.2Z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-base sm:text-lg font-extrabold text-gray-900 leading-tight">
+                  ${pkg.robux.toLocaleString()}
+                </div>
+                <div class="text-xs font-bold accent-text">Robux</div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-gray-100 flex items-center justify-between gap-1">
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-gray-900">${formatUsd(pkg.price)}</div>
+                <div class="text-[11px] text-gray-500 font-medium">${estimateKhr(pkg.price)}</div>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${
+                selected
+                  ? 'accent-bg text-white'
+                  : 'accent-soft-bg accent-text'
+              }">
+                ${selected ? 'បានជ្រើស' : 'ជ្រើសរើស'}
+              </span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            selectPackage(pkg);
+            const actionEl = document.getElementById('pay-action-section');
+            if (actionEl) {
+              actionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+
+          packagesContainer.appendChild(card);
+        });
+      }
+
+      function selectPackage(pkg) {
+        activePackage = pkg;
+        selectedRobuxLabel.textContent = `${pkg.robux.toLocaleString()} Robux`;
+        selectedUsdLabel.textContent = formatUsd(pkg.price);
+        selectedKhrLabel.textContent = `(≈ ${estimateKhr(pkg.price)})`;
+        payBtnAmount.textContent = formatUsd(pkg.price);
+        receiptCard.classList.add('hidden');
+        renderPackageCards();
+      }
+
+      // Clear validation alert when typing Roblox account name
+      robloxAccountInput.addEventListener('input', () => {
+        if (robloxAccountInput.value.trim().length > 0) {
+          accountValidationMsg.classList.add('hidden');
+          robloxAccountInput.classList.remove('border-themeRed-500', 'bg-themeRed-50');
+        }
+      });
+
+      function makeReceiptCode() {
+        const d = new Date();
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return `HCS-${d.getMonth() + 1}${d.getDate()}-${rand}`;
+      }
+
+      function getCambodiaTimestamp() {
+        try {
+          return new Date().toLocaleString('km-KH', {
+            timeZone: 'Asia/Phnom_Penh',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+        } catch (e) {
+          return new Date().toLocaleString();
+        }
+      }
+
+      // Handle Pay / បង់ប្រាក់ click
+      payButton.addEventListener('click', () => {
+        const accountName = robloxAccountInput.value.trim();
+        const noteText = optionalNoteInput.value.trim();
+
+        if (!accountName) {
+          accountValidationMsg.classList.remove('hidden');
+          robloxAccountInput.classList.add('border-themeRed-500', 'bg-themeRed-50');
+          robloxAccountInput.focus();
+          robloxAccountInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          receiptCard.classList.add('hidden');
+          return;
+        }
+
+        const code = makeReceiptCode();
+        const timestamp = getCambodiaTimestamp();
+        const usdStr = formatUsd(activePackage.price);
+        const khrStr = estimateKhr(activePackage.price);
+        const pkgStr = `${activePackage.robux.toLocaleString()} Robux`;
+
+        receiptCode.textContent = code;
+        receiptTime.textContent = timestamp;
+        receiptAccount.textContent = accountName;
+        receiptPackage.textContent = pkgStr;
+        receiptPrice.textContent = `${usdStr} (≈ ${khrStr})`;
+
+        if (noteText) {
+          receiptNoteRow.classList.remove('hidden');
+          receiptNote.textContent = noteText;
+        } else {
+          receiptNoteRow.classList.add('hidden');
+          receiptNote.textContent = '';
+        }
+
+        const shortMsg = [
+          `🧾 Happy couple store (${code})`,
+          `Roblox: ${accountName}`,
+          `កញ្ចប់: ${pkgStr} (${usdStr} / ≈${khrStr})`,
+          noteText ? `ចំណាំ: ${noteText}` : `ទូទាត់: @happycouple_kh`,
+        ].join('\n');
+
+        shortReceiptText.value = shortMsg;
+        telegramDirectLink.setAttribute(
+          'href',
+          `https://t.me/happycouple_kh?text=${encodeURIComponent(shortMsg)}`
+        );
+
+        copiedBadge.classList.add('hidden');
+        receiptCard.classList.remove('hidden');
+        receiptCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Copy short receipt
+      copyShortReceiptBtn.addEventListener('click', () => {
+        try {
+          shortReceiptText.select();
+          shortReceiptText.setSelectionRange(0, shortReceiptText.value.length);
+          document.execCommand('copy');
+          copiedBadge.classList.remove('hidden');
+          setTimeout(() => copiedBadge.classList.add('hidden'), 2500);
+        } catch (err) {
+          copiedBadge.textContent = 'សូមចម្លងពីប្រអប់វិក្កយបត្រ';
+          copiedBadge.classList.remove('hidden');
+        }
+      });
+
+      // Print receipt
+      printReceiptBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Drawer toggle
+      menuBtn.addEventListener('click', () => {
+        navDrawer.classList.toggle('hidden');
+      });
+      navDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => navDrawer.classList.add('hidden'));
+      });
+
+      // Init
+      selectPackage(activePackage);
+    })();
+  </script>
+</body>
+</html>
